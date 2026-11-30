@@ -314,6 +314,7 @@ footer .logo img { height: 64px; }
 .toc a { display: flex; gap: 10px; padding: 6px 8px; border-radius: 8px; text-decoration: none; font-size: 14.5px; color: var(--muted); }
 .toc a::before { content: "§" counter(toc); font-weight: 700; color: var(--purple); min-width: 28px; }
 .toc a:hover { background: var(--purple-soft); color: var(--ink); }
+.toc.plain a::before { content: counter(toc) "."; }
 .toc .btn { width: 100%; text-align: center; margin-top: 16px; }
 
 .sec { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px; margin-bottom: 20px; scroll-margin-top: 100px; }
@@ -487,6 +488,9 @@ a.contact-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba
   .contact-cards, .form-grid { grid-template-columns: 1fr; }
   .form-card { padding: 24px; }
 }
+
+/* Platzhalter, die vor Veröffentlichung ergänzt werden müssen */
+.todo { background: #fff4c2; border: 1px dashed #d4a300; color: #6b5200; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
 
 /* ===== Impressum ===== */
 .imprint { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
