@@ -10,21 +10,23 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div id="loader" role="status" aria-label="Loading"><img src="../img/logo-gear.png" alt="" width="96" height="96"><div class="loader-bar"><span></span></div></div>
+<script>(function(){var l=document.getElementById("loader"),r=document.referrer;if(r&&r.indexOf(location.origin)===0){l.remove();return}var t=Date.now();function done(){setTimeout(function(){l.classList.add("done");setTimeout(function(){l.remove()},550)},Math.max(0,1200-(Date.now()-t)))}if(document.readyState==="complete")done();else window.addEventListener("load",done)})();</script>
 <a class="skip" href="#inhalt">Skip to content</a>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="DAS home"><img src="../img/logo.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH"></a>
+    <a class="logo" href="index.html" aria-label="DAS home"><span class="logo-mark"><img class="logo-text" src="../img/logo-text.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH" width="615" height="200"><img class="logo-gear" src="../img/logo-gear.png" alt="" aria-hidden="true" style="left:0.488%;top:2.000%;width:26.016%"></span></a>
     <nav aria-label="Main navigation">
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="const u=this.nextElementSibling;u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">☰</button>
-      <ul>
+      <ul id="menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="service.html">Service</a></li>
         <li><a href="about.html" aria-current="page">About us</a></li>
         <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
-        <li><span class="lang-switch" aria-label="Language"><a href="../ueber-uns.html" lang="de" hreflang="de"><span class="flag flag-de"></span>DE</a><a href="about.html" lang="en" aria-current="true"><span class="flag flag-en"></span>EN</a></span></li>
       </ul>
+      <details class="lang"><summary aria-label="Language: English"><svg class="flag-svg" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lang-menu"><a href="../ueber-uns.html" lang="de" hreflang="de"><svg class="flag-svg" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#d00"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg><span>Deutsch</span></a><a href="about.html" lang="en" hreflang="en" aria-current="true"><svg class="flag-svg" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg><span>English</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></a></div></details>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </nav>
   </div>
 </header>
@@ -43,9 +45,8 @@
     <div class="wrap">
       <div class="split">
         <div class="about-text">
-          <span class="kicker">Who we are</span>
           <h2>Your specialist for industrial door automation</h2>
-          <p>DAS is a leading manufacturer in the field of industrial door drives and control systems. Since its founding, the company has established a reputation for innovation, technical excellence, and unwavering customer proximity. We provide intelligent solutions that ensure the highest levels of reliability and efficiency in industrial door automation – from development and production to after-sales service. With decades of experience and a clear vision for the future, we help our customers enhance the safety, efficiency, and profitability of their operations.</p>
+          <p>DAS is a leading manufacturer in the field of industrial door drives and control systems. Since its founding, the company has established a reputation for innovation, technical excellence, and unwavering customer proximity. We provide intelligent solutions that ensure the highest levels of reliability and efficiency in industrial door automation, from development and production to after-sales service. With decades of experience and a clear vision for the future, we help our customers enhance the safety, efficiency, and profitability of their operations.</p>
         </div>
         <img class="photo-real" src="../img/ueber-uns-antrieb.jpg" alt="DAS sectional door drive with emergency chain and accessories" style="object-fit:contain;background:#fff;border:1px solid var(--line);padding:16px">
       </div>
@@ -61,13 +62,12 @@
   <section class="alt tight">
     <div class="wrap">
       <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
-        <span class="kicker">What we stand for</span>
         <h2>Three values, one promise</h2>
       </div>
       <div class="values">
-        <div class="value"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><h3>Innovation</h3><p>Always one step ahead technologically – ready for Industry 4.0.</p></div>
+        <div class="value"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><h3>Innovation</h3><p>Always one step ahead technologically, ready for Industry 4.0.</p></div>
         <div class="value"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2L7 22l5-3 5 3-1.2-8.8"/></svg></span><h3>Quality</h3><p>Stringent standards from material selection to final inspection.</p></div>
-        <div class="value"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Customer proximity</h3><p>A true partner, not just a supplier – in every phase of the collaboration.</p></div>
+        <div class="value"><span class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Customer proximity</h3><p>A true partner, not just a supplier, in every phase of the collaboration.</p></div>
       </div>
     </div>
   </section>
@@ -75,7 +75,6 @@
   <section class="tight">
     <div class="wrap split reverse">
       <div class="about-text">
-        <span class="kicker">Mission</span>
         <h2>Our Mission: Progress Through Innovation</h2>
         <p>At the heart of our corporate philosophy lies the aspiration to always be one step ahead technologically. At DAS, innovation is not just a buzzword—it is a living, dynamic process that permeates every aspect of our operations. Our development team works continuously to optimize existing products and develop new, intelligent systems that meet the demands of Industry 4.0. The result: state-of-the-art drives and controls that stand out for their durability, energy efficiency, ease of use, and maximum safety.</p>
         <p>The integration of digital technologies is a key component of our product strategy. Our control systems enable the networking of industrial doors with higher-level management systems, offer smart diagnostic functions, and allow remote maintenance—adding convenience, transparency, and efficiency for our clients. We also place strong emphasis on modularity and scalability, allowing our solutions to be adapted flexibly to customer-specific requirements and future growth.</p>
@@ -89,7 +88,6 @@
     <div class="wrap split">
       <div class="media"><img src="../img/line-premium.jpg" alt="DAS Premium Line sectional door drive"></div>
       <div class="about-text">
-        <span class="kicker">Quality</span>
         <h2>Quality You Can Rely On</h2>
         <p>As a manufacturer with the highest quality standards, we develop and produce all our products in accordance with stringent specifications. From the selection of premium materials and precise manufacturing processes to final inspections—no product leaves our facility unless it meets our exacting standards. Our industrial door drives are built for continuous operation under the toughest conditions—whether in logistics centers, production halls, underground garages, or other industrial environments.</p>
         <p>Our customers benefit from robust, low-maintenance, and long-lasting solutions that ensure maximum operational safety. That means less downtime, lower maintenance costs, and a noticeable increase in productivity. Our drives and control units are not only functionally sophisticated but also easy to install and intuitive to operate—saving time and reducing training needs.</p>
@@ -105,7 +103,6 @@
   <section class="tight">
     <div class="wrap">
       <div class="about-text" style="max-width:860px">
-        <span class="kicker">Customer proximity</span>
         <h2>Customer Proximity That Builds Trust</h2>
         <p>We view ourselves not merely as a supplier but as a true partner to our customers. This partnership begins with comprehensive consultation and does not end with the delivery of our products—it continues through every phase of the collaboration. Whether in project planning, commissioning, service, or maintenance, our experienced team is available with expertise, dedication, and an open ear.</p>
       </div>
@@ -126,7 +123,6 @@
     <div class="wrap split" style="grid-template-columns:1fr 1.6fr">
       <div class="big-num-wrap"><div class="big-num">30+</div><span>years of experience in development and manufacturing</span></div>
       <div class="about-text">
-        <span class="kicker">Experience</span>
         <h2>Experience That Makes a Difference</h2>
         <p>With over 30 years of experience in the development and manufacture of industrial door drives and control systems, we possess in-depth knowledge of the challenges and requirements across various industries. This experience is embedded in every product and service we provide. We understand the dynamics of industrial processes, technical constraints, and regulatory requirements. This expertise enables us to deliver solutions that are reliable, safe, and future-proof.</p>
         <p>Our experience also allows us to identify trends early and actively shape new developments. DAS was among the first manufacturers to implement intelligent control systems with IoT functionality. Today, we continue to advance topics such as energy efficiency, predictive maintenance, and digital connectivity—for the benefit of our customers.</p>
@@ -138,7 +134,6 @@
   <section class="tight">
     <div class="wrap">
       <div class="about-text" style="max-width:860px">
-        <span class="kicker">Products</span>
         <h2>Products That Set Standards</h2>
         <p>Our product portfolio includes a wide range of drives and control systems for all types of industrial doors—from roller shutters and sectional doors to high-speed doors and custom solutions. Each drive is designed for maximum performance and economic efficiency, suitable for long-term industrial use. Our range is complemented by smart control systems that combine state-of-the-art automation technology with user-friendly interfaces.</p>
       </div>
@@ -158,7 +153,6 @@
   <section class="alt tight">
     <div class="wrap">
       <div class="about-text" style="max-width:860px">
-        <span class="kicker">Sustainability</span>
         <h2>Sustainability as a Responsibility</h2>
         <p>As a modern industrial company, we are committed to contributing to a sustainable future. We rely on energy-efficient technologies, resource-conscious production processes, and durable products that function reliably for many years. Where possible, we collaborate with regional suppliers and focus on short supply chains.</p>
         <p>Sustainability also plays a key role in our product development. Our drives are characterized by low energy consumption and long service life, which not only conserves resources but also reduces operating costs for our clients. Furthermore, our control systems support intelligent energy management and can be integrated into overarching energy control systems.</p>
@@ -175,8 +169,7 @@
   <section class="tight">
     <div class="wrap split reverse">
       <div class="about-text">
-        <span class="kicker">Future</span>
-        <h2>Shaping the Future – Together with Our Customers</h2>
+        <h2>Shaping the Future: Together with Our Customers</h2>
         <p>The requirements for modern industrial door systems are constantly evolving. Increased automation, stricter safety regulations, new legal standards, and the desire for greater efficiency and transparency are reshaping the industry. At DAS, we embrace these challenges—with enthusiasm, expertise, and a clear focus on our customers’ needs.</p>
         <p>We continuously invest in research and development to ensure we can provide leading-edge solutions tomorrow. Our development processes are guided by close collaboration with our customers: their needs, wishes, and ideas directly influence our innovations. This guarantees that our products are not only technologically advanced but also truly practical in day-to-day operations.</p>
       </div>
@@ -188,8 +181,7 @@
     <div class="wrap">
       <div class="fazit">
         <img src="../img/logo-zahnrad.png" alt="" aria-hidden="true">
-        <span class="kicker">Conclusion</span>
-        <h2>DAS – Your Partner for Intelligent Industrial Door Solutions</h2>
+        <h2>DAS: Your Partner for Intelligent Industrial Door Solutions</h2>
         <p>DAS stands for quality, innovation, and customer proximity. With our powerful drives and intelligent control systems, we offer tailored solutions that meet the highest standards. Our long-standing experience, commitment to innovation, and personalized service make us a reliable partner—at every stage of the project and beyond.</p>
         <p>Whether for industry, logistics, commerce, or custom applications—those who choose DAS are investing in more than just a product. They are choosing safety, efficiency, sustainability, and a partnership built on mutual trust and shared success.</p>
         <div class="badges" style="margin-top:22px"><span>Safety</span><span>Efficiency</span><span>Sustainability</span><span>Partnership</span></div>
@@ -202,12 +194,12 @@
       <div class="cta">
         <div>
           <h2>Get to know us</h2>
-          <p>Talk to us about your project – we look forward to your enquiry.</p>
+          <p>Talk to us about your project. We look forward to your enquiry.</p>
         </div>
         <ul class="contact-list">
-          <li><a href="tel:+4915142891177">📞 <span>+49 151 42891177<small>Phone</small></span></a></li>
-          <li><a href="https://wa.me/4915142891177">💬 <span>Let's Talk!<small>WhatsApp</small></span></a></li>
-          <li><a href="mailto:info@das-automation.com">✉️ <span>info@das-automation.com<small>E-mail</small></span></a></li>
+          <li><a href="tel:+4915142891177"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+49 151 42891177<small>Phone</small></span></a></li>
+          <li><a href="https://wa.me/4915142891177"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Let's Talk!<small>WhatsApp</small></span></a></li>
+          <li><a href="mailto:info@das-automation.com"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>info@das-automation.com<small>E-mail</small></span></a></li>
         </ul>
       </div>
     </div>
@@ -227,7 +219,7 @@
     <div class="foot">
       <div class="foot-brand">
         <a class="logo" href="index.html"><img src="../img/logo.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH"></a>
-        <p>Drives, control units and accessories for industrial doors – developed and built in Germany.</p>
+        <p>Drives, control units and accessories for industrial doors, developed and built in Germany.</p>
         <div class="actions">
           <a href="contact.html" class="btn btn-primary">Request consultation</a>
           <a href="https://wa.me/4915142891177" class="btn btn-light">WhatsApp</a>
@@ -251,7 +243,6 @@
           <li><a href="products.html">Product overview</a></li>
           <li><a href="service.html">Service</a></li>
           <li><a href="about.html">About us</a></li>
-          <li><a href="#">News</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>

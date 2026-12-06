@@ -10,21 +10,23 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div id="loader" role="status" aria-label="Loading"><img src="../img/logo-gear.png" alt="" width="96" height="96"><div class="loader-bar"><span></span></div></div>
+<script>(function(){var l=document.getElementById("loader"),r=document.referrer;if(r&&r.indexOf(location.origin)===0){l.remove();return}var t=Date.now();function done(){setTimeout(function(){l.classList.add("done");setTimeout(function(){l.remove()},550)},Math.max(0,1200-(Date.now()-t)))}if(document.readyState==="complete")done();else window.addEventListener("load",done)})();</script>
 <a class="skip" href="#inhalt">Skip to content</a>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="DAS home"><img src="../img/logo.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH"></a>
+    <a class="logo" href="index.html" aria-label="DAS home"><span class="logo-mark"><img class="logo-text" src="../img/logo-text.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH" width="615" height="200"><img class="logo-gear" src="../img/logo-gear.png" alt="" aria-hidden="true" style="left:0.488%;top:2.000%;width:26.016%"></span></a>
     <nav aria-label="Main navigation">
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="const u=this.nextElementSibling;u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">☰</button>
-      <ul>
+      <ul id="menu">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="service.html">Service</a></li>
         <li><a href="about.html">About us</a></li>
         <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
-        <li><span class="lang-switch" aria-label="Language"><a href="../index.html" lang="de" hreflang="de"><span class="flag flag-de"></span>DE</a><a href="index.html" lang="en" aria-current="true"><span class="flag flag-en"></span>EN</a></span></li>
       </ul>
+      <details class="lang"><summary aria-label="Language: English"><svg class="flag-svg" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lang-menu"><a href="../index.html" lang="de" hreflang="de"><svg class="flag-svg" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#d00"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg><span>Deutsch</span></a><a href="index.html" lang="en" hreflang="en" aria-current="true"><svg class="flag-svg" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg><span>English</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></a></div></details>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" onclick="const u=document.getElementById('menu');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </nav>
   </div>
 </header>
@@ -33,7 +35,6 @@
   <div class="hero">
     <div class="slides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="wrap">
-      <span class="eyebrow">Fully assembled and tested in Germany</span>
       <h1>Drives and control units for industrial doors</h1>
       <p>DAS is a leading provider of advanced industrial door solutions, specializing in the development and manufacturing of high-performance industrial door drives, control units and accessories.</p>
       <div class="actions">
@@ -55,8 +56,7 @@
   <section id="produkte">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Sectional door drives</span>
-        <h2>Four product lines – the right drive for every door</h2>
+        <h2>Four product lines: the right drive for every door</h2>
         <p>All lines use our innovative wear-free magnetic field encoder. They differ in features, door size and warranty.</p>
       </div>
       <div class="lines">
@@ -72,7 +72,7 @@
             <li>Fully assembled and tested in Germany</li>
             <li>Complete product range</li>
           </ul>
-          <a class="more" href="premium-line.html">Premium Line →</a>
+          <a class="more" href="premium-line.html">Premium Line</a>
         </article>
         <article class="card">
           <img class="photo" src="../img/line-professional.jpg" alt="DAS Professional Line sectional door drive with emergency chain" loading="lazy">
@@ -84,19 +84,19 @@
             <li>Wear-free magnetic field encoder</li>
             <li>Fully assembled and tested in Germany</li>
           </ul>
-          <a class="more" href="professional-line.html">Professional Line →</a>
+          <a class="more" href="professional-line.html">Professional Line</a>
         </article>
         <article class="card">
           <img class="photo" src="../img/line-economy.jpg" alt="DAS Economy Line sectional door drive" loading="lazy">
           <h3>Economy Line</h3>
-          <p class="sub">Ideal for smaller doors – at an unbeatable price</p>
+          <p class="sub">Ideal for smaller doors, at an unbeatable price</p>
           <div class="warranty">3 <small>year warranty</small></div>
           <ul>
             <li>Encoder made in Germany</li>
             <li>Wear-free magnetic field encoder</li>
             <li>Fully assembled and tested in Germany</li>
           </ul>
-          <a class="more" href="economy-line.html">Economy Line →</a>
+          <a class="more" href="economy-line.html">Economy Line</a>
         </article>
         <article class="card">
           <img class="photo" src="../img/line-inverter.jpg" alt="DAS Inverter Line drive with frequency inverter control" loading="lazy">
@@ -106,10 +106,10 @@
           <ul>
             <li>4-line full text LCD display</li>
             <li>Soft start and stop</li>
-            <li>WiFi module – control via app with status feedback</li>
+            <li>WiFi module: control via app with status feedback</li>
             <li>Overload protection</li>
           </ul>
-          <a class="more" href="inverter-line.html">Inverter Line →</a>
+          <a class="more" href="inverter-line.html">Inverter Line</a>
         </article>
       </div>
     </div>
@@ -118,14 +118,13 @@
   <section class="alt">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Product range</span>
         <h2>Everything for door automation from a single source</h2>
       </div>
       <div class="range">
         <a href="products.html">
           <img src="../img/antrieb.jpg" alt="DAS sectional door drive with emergency chain and accessories" loading="lazy">
           <h3>Drives</h3>
-          <p>Sectional door drives in four product lines – from Economy to Premium.</p>
+          <p>Sectional door drives in four product lines, from Economy to Premium.</p>
         </a>
         <a href="control-units.html">
           <img src="../img/steuerung.jpg" alt="DAS door control unit, closed and opened" loading="lazy">
@@ -150,13 +149,12 @@
     <div class="wrap split">
       <img src="../img/encoder.jpg" alt="Wear-free magnetic field encoder by DAS">
       <div>
-        <span class="kicker">Why DAS</span>
         <h2 class="title" style="margin-bottom:24px">Manufacturer, partner and service in one</h2>
         <div class="features">
-          <div class="feature"><div class="num">1</div><div><h3>Wear-free technology</h3><p>The magnetic field encoder works contact-free – fewer failures, less maintenance.</p></div></div>
-          <div class="feature"><div class="num">2</div><div><h3>Built in Germany</h3><p>Every drive is assembled in Germany and tested before delivery.</p></div></div>
-          <div class="feature"><div class="num">3</div><div><h3>Short paths</h3><p>Direct access to our technical departments instead of a hotline queue.</p></div></div>
-          <div class="feature"><div class="num">4</div><div><h3>Ready for Industry 4.0</h3><p>Control units can be networked, diagnosed and maintained remotely.</p></div></div>
+          <div class="feature"><div><h3>Wear-free technology</h3><p>The magnetic field encoder works contact-free: fewer failures, less maintenance.</p></div></div>
+          <div class="feature"><div><h3>Built in Germany</h3><p>Every drive is assembled in Germany and tested before delivery.</p></div></div>
+          <div class="feature"><div><h3>Short paths</h3><p>Direct access to our technical departments instead of a hotline queue.</p></div></div>
+          <div class="feature"><div><h3>Ready for Industry 4.0</h3><p>Control units can be networked, diagnosed and maintained remotely.</p></div></div>
         </div>
         <p style="margin-top:28px"><a href="about.html" class="btn btn-primary">More about us</a></p>
       </div>
@@ -166,8 +164,7 @@
   <section id="service" class="alt">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Service</span>
-        <h2>DAS – your partner for smooth processes on the construction site</h2>
+        <h2>DAS: your partner for smooth processes on the construction site</h2>
         <p>Construction sites are places where many factors come together: time pressure, changing conditions, technical requirements, safety regulations and the coordination of numerous customer requests. The DAS team understands these challenges from many years of experience.</p>
       </div>
       <div class="service-grid">
@@ -176,7 +173,7 @@
         <div><h3>Software customization</h3><p>Control logic adapted to your installation and your processes.</p></div>
         <div><h3>Special construction</h3><p>Solutions for doors and locations that are anything but standard.</p></div>
         <div><h3>Custom-made products</h3><p>Individual components tailored to your project.</p></div>
-        <div><h3>Project consultation</h3><p>From planning to handover – one point of contact.</p></div>
+        <div><h3>Project consultation</h3><p>From planning to handover: one point of contact.</p></div>
       </div>
       <p style="margin-top:36px"><a href="service.html" class="btn btn-light">All service offerings</a></p>
     </div>
@@ -187,12 +184,12 @@
       <div class="cta">
         <div>
           <h2>Let's talk about your project</h2>
-          <p>Whether a single door or an entire logistics center – we will advise you on the right drive and the right control unit.</p>
+          <p>Whether a single door or an entire logistics center, we will advise you on the right drive and the right control unit.</p>
         </div>
         <ul class="contact-list">
-          <li><a href="tel:+4915142891177">📞 <span>+49 151 42891177<small>Phone</small></span></a></li>
-          <li><a href="https://wa.me/4915142891177">💬 <span>Let's Talk!<small>WhatsApp</small></span></a></li>
-          <li><a href="mailto:info@das-automation.com">✉️ <span>info@das-automation.com<small>E-mail</small></span></a></li>
+          <li><a href="tel:+4915142891177"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+49 151 42891177<small>Phone</small></span></a></li>
+          <li><a href="https://wa.me/4915142891177"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Let's Talk!<small>WhatsApp</small></span></a></li>
+          <li><a href="mailto:info@das-automation.com"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>info@das-automation.com<small>E-mail</small></span></a></li>
         </ul>
       </div>
     </div>
@@ -212,7 +209,7 @@
     <div class="foot">
       <div class="foot-brand">
         <a class="logo" href="index.html"><img src="../img/logo.png" alt="DAS – Deutsche Antriebs- und Steuerungstechnik GmbH"></a>
-        <p>Drives, control units and accessories for industrial doors – developed and built in Germany.</p>
+        <p>Drives, control units and accessories for industrial doors, developed and built in Germany.</p>
         <div class="actions">
           <a href="contact.html" class="btn btn-primary">Request consultation</a>
           <a href="https://wa.me/4915142891177" class="btn btn-light">WhatsApp</a>
@@ -236,7 +233,6 @@
           <li><a href="products.html">Product overview</a></li>
           <li><a href="service.html">Service</a></li>
           <li><a href="about.html">About us</a></li>
-          <li><a href="#">News</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>

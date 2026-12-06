@@ -5,7 +5,7 @@ New website for **DAS – Deutsche Antriebs- und Steuerungstechnik GmbH** (Nottu
 - **Owner:** Oliver Degen (managing director). Talks to Claude in German and English; **website content is German first, English second.**
 - **Repo:** https://github.com/OliverDegen/das-website (private), branch `main`.
 - **Local path:** `C:\Users\Oliver Degen\Projekte\Webseiten\Testseite`.
-- **Status:** Content complete, design v2 done, **not yet online**. No hosting has been chosen yet.
+- **Status:** **Live on https://das-automation.com since 06.12.2026**, served as a WordPress theme (`das-website`) that answers every public URL with the static pages. German at `/<slug>/`, English at `/en/<slug>/`; the old Elementor URLs redirect (301). Switching the theme back to Hello Elementor restores the old site. The theme is built from this repo and uploaded in wp-admin (Design > Themes > upload, overwrite); a push to GitHub alone does not change the live site.
 
 ## Tech stack
 
@@ -13,7 +13,7 @@ Plain static HTML + one CSS file + one small JS file. No build step, framework, 
 
 - Open any `.html` file directly in a browser (`file://` works). All paths are relative.
 - `style.css`: the only stylesheet, shared by all pages.
-- `site.js`: optional motion effects (scroll reveal, count-up, nav shrink, progress bar, card spotlight). The site works fully without it. It respects `prefers-reduced-motion`.
+- `site.js`: only toggles the nav's `scrolled` state and closes the language menu on outside click / Escape. The site works fully without it. The scroll effects of design v2 were removed on purpose.
 - Font: system font stack (`"Segoe UI", system-ui, -apple-system, Roboto, Arial`). Montserrat was tried and reverted at the owner's request; don't reintroduce web fonts without asking.
 - **No external requests:** no cookies, no analytics, no Google Fonts. Google Maps (contact page) loads only after a click. The privacy policy states all of this, so **if you add any third-party resource, update `datenschutz.html` and `en/privacy.html` too.**
 
@@ -44,9 +44,9 @@ There are **no templates or includes.** Every page contains its full header, nav
 Each page has:
 
 1. **`<head>`:** `<title>`, `<meta name="description">`, `hreflang` alternate links (de/en pair), `style.css` (`../style.css` in `en/`).
-2. **`<header>`:** logo, nav `<ul>` (Home, Produkte, Service, Über uns, Kontakt button, language switch).
+2. **`<header>`:** logo (`.logo-mark` with `logo-text.png` and the separately rotating `logo-gear.png`), nav `<ul id="menu">` (Home, Produkte, Service, Über uns, Kontakt button), language menu, mobile menu button. Directly after `<body>` sits the loading screen `<div id="loader">` with its inline script (shown only on the first page of a visit).
    - Mark the current page with `aria-current="page"` on its nav link.
-   - Language switch: `<span class="lang-switch">` with two links; the active language has `aria-current="true"`. **It must link to the counterpart page**, not the home page.
+   - Language switch: `<details class="lang">` with inline SVG flags and a `.lang-menu` holding two links. **It must link to the counterpart page**, not the home page.
 3. **`<main id="inhalt">`:**
    - Starts with `.hero` (home) or `.page-head` (subpages).
    - Both contain `<div class="slides">` with 4 empty `<span>`s: a CSS-only image slider using `img/slide-1..4.jpg`.
@@ -72,6 +72,10 @@ Each page has:
 - Service block in the **button purple** with white 3D cards.
 - Light footer with the **normal logo** (not inverted) and the logo-gear watermark.
 
+### Design 2.1 to 2.6 (December 2026)
+
+A rework appended as blocks "DESIGN 2.1" to "DESIGN 2.6" at the end of `style.css`: section kickers, emoji and decorative arrows removed, em-dashes removed from the copy, a cleaner floating nav (white, rounded, 64 px), a flag language menu, reworked phone layout (up to 760 px), lighter picture overlay, loading screen. Icons are inline SVG line icons, not emoji. Keep it that way.
+
 ### Known tech debt in `style.css`
 
 The file was built up in layers. Base styles come first, then "DESIGN 2.0" (from about line 556), then several later override blocks: the service block was restyled 4× and the buttons 3×. **The last rule wins.** A cleanup that merges the overrides into single rules would make maintenance easier. Do it only together with before/after screenshots, so the look doesn't change.
@@ -79,7 +83,8 @@ The file was built up in layers. Base styles come first, then "DESIGN 2.0" (from
 ## Assets (`img/`)
 
 - `logo.png` (transparent, 615×200, from `Documents\DAS\DAS Logo  Final vertikal.jpg`) and `logo-zahnrad.png` (gear only, for watermarks).
-- `slide-1..4.jpg`: header slider; same pictures as the old site.
+- `slide-1..4.jpg` and `service-fahrzeug.jpg`: AI-generated pictures (ChatGPT, December 2026) in the brand purple; they replaced the pictures of the old site.
+- `logo-text.png` / `logo-gear.png`: the logo split into lettering and gear, so the gear can spin (loading screen, hover on the nav logo).
 - `line-*.jpg`, `premium-*.jpg`, `*-entriegler.jpg`: product-line photos, some cropped out of the data sheets.
 - **Unused** (can be deleted): `lager.jpg`, `hero-verladetore.jpg`, `aurum-antrieb.jpg`.
 - **Original sources on the owner's PC:**
@@ -96,7 +101,7 @@ DAS – Deutsche Antriebs und Steuerungstechnik GmbH, Otto-Hahn-Str. 3, 48301 No
 
 ## Open items before going live
 
-1. **Hosting provider** missing in `datenschutz.html` / `en/privacy.html` (`.todo` placeholder).
+1. **Hosting provider:** INWX GmbH, Berlin, is now named in `datenschutz.html` / `en/privacy.html` (taken from the domain registration); the owner should confirm that the web space is also at INWX.
 2. **Legal review** by a lawyer of: AGB (+ EN translation), privacy policy, Impressum ("Vertreten durch" vs. "Geschäftsführer"; company name spelled with or without a hyphen).
 3. **Contact form** only opens the visitor's mail program (`mailto:`). Real sending needs a form service or server script; if one is added, update the privacy policy.
 4. **Data-sheet inconsistencies** copied as-is; the owner must confirm:
@@ -107,7 +112,7 @@ DAS – Deutsche Antriebs und Steuerungstechnik GmbH, Otto-Hahn-Str. 3, 48301 No
    - ACUD control unit: the "Inverter Schuko" row duplicates the normal Schuko item numbers.
 5. **Unverified copy I added:** short service descriptions, service process steps, "4 Antriebslinien" / "5 Service-Leistungen" figures.
 6. Roller-shutter and high-speed door drives are named but have **no product pages or data** yet.
-7. The "News" link in the footer points to `#`; there's no news page.
+7. The "News" link was removed from the footer; there's no news page.
 8. Possible improvement: convert JPGs to WebP; the Professional and Inverter photos are low resolution.
 
 ## How to verify changes (Windows)
