@@ -5,7 +5,7 @@ New website for **DAS – Deutsche Antriebs- und Steuerungstechnik GmbH** (Nottu
 - **Owner:** Oliver Degen (managing director). Talks to Claude in German and English; **website content is German first, English second.**
 - **Repo:** https://github.com/OliverDegen/das-website (private), branch `main`.
 - **Local path:** `C:\Users\Oliver Degen\Projekte\Webseiten\Testseite`.
-- **Status:** **Live on https://das-automation.com since 06.12.2026**, served as a WordPress theme (`das-website`) that answers every public URL with the static pages. German at `/<slug>/`, English at `/en/<slug>/`; the old Elementor URLs redirect (301). Switching the theme back to Hello Elementor restores the old site. The theme is built from this repo and uploaded in wp-admin (Design > Themes > upload, overwrite); a push to GitHub alone does not change the live site.
+- **Status:** **Live on https://das-automation.com since 06.12.2026**, served as a WordPress theme (`das-website`) that answers every public URL with the static pages. German at `/<slug>/`, English at `/en/<slug>/`; the old Elementor URLs redirect (301). Switching the theme back to Hello Elementor restores the old site. The theme is built from this repo with `python tools/build_theme.py` (Python 3; raise `VER` in the script first), which writes `build/das-website-theme.zip`. Upload that zip in wp-admin (Design > Themes > upload, replace the active theme). A push to GitHub alone does not change the live site.
 
 ## Tech stack
 
