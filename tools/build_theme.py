@@ -8,7 +8,7 @@ Raise VER below before every upload, otherwise browsers keep the old style.css a
 Upload in wp-admin: Design > Themes > Add > Upload theme, then choose "replace active with uploaded"."""
 import os, re, shutil, glob, json, zipfile, datetime
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'; OUT = SRC + 'build/das-website/'
-ORIGIN = 'https://das-automation.com'; ASSET = '/wp-content/themes/das-website/site/'; VER = '1.6.0'
+ORIGIN = 'https://das-automation.com'; ASSET = '/wp-content/themes/das-website/site/'; VER = '1.6.2'
 UNUSED = {'lager.jpg', 'hero-verladetore.jpg', 'aurum-antrieb.jpg'}          # listed as unused in the repo's CLAUDE.md
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + 'site/img'); os.makedirs(OUT + 'pages/en')
 def url(lang, slug): return ('/en/' if lang == 'en' else '/') + ('' if slug == 'index' else slug + '/')
