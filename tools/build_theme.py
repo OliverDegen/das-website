@@ -86,6 +86,10 @@ function das_site_dispatch() {
     if ($path === 'sitemap.xml') { header('Content-Type: application/xml; charset=utf-8'); readfile(get_template_directory() . '/site/sitemap.xml'); exit; }
     if ($path === 'robots.txt' || $path === 'favicon.ico' || preg_match('~(^|/)feed$~', $path)) return;
     $routes = das_site_routes();
+    // Polylang sends German-language browsers from / to its old home (/de/home-de/). Sending them back made a loop,
+    // so that address shows the home page itself.
+    if ($path === 'de/home-de' || $path === 'de') $path = '';
+    if ($path === 'en/home' || $path === 'en/home-en') $path = 'en';
     if (isset($routes[$path])) {
         if ($path !== '' && substr($raw, -1) !== '/') { wp_safe_redirect(home_url('/' . $path . '/'), 301); exit; }
         das_site_send($routes[$path], 200);
@@ -96,6 +100,7 @@ function das_site_dispatch() {
 }
 add_action('init', 'das_site_dispatch', 0);
 add_filter('wp_sitemaps_enabled', '__return_false');
+add_filter('pll_redirect_home', '__return_false');           // no language redirect on the home page: the pages carry their own language menu
 '''.replace('%ROUTES%', json.dumps(routes)).replace('%REDIR%', json.dumps(REDIR))
 open(OUT + 'functions.php', 'w', encoding='utf-8', newline='\n').write(php)
 open(OUT + 'index.php', 'w', encoding='utf-8', newline='\n').write("<?php\n/* Fallback template: every public request is answered in functions.php. */\nif (!defined('ABSPATH')) exit;\nstatus_header(404);\nreadfile(get_template_directory() . '/pages/404.html');\n")
